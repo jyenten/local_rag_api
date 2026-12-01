@@ -3,7 +3,7 @@ FROM python:3.11-slim
 WORKDIR /app
 
 ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=
+ENV PYTHONUNBUFFERED=1
 ENV HF_HOME=/app/.cache/huggingface
 
 COPY requirements.txt .
@@ -12,6 +12,7 @@ RUN pip install --no-cache-dir --upgrade pip \
     && pip install --no-cache-dir -r requirements.txt
 
 COPY app ./app
+COPY document_search ./document_search
 COPY scripts ./scripts
 COPY .env.example ./.env.example
 
