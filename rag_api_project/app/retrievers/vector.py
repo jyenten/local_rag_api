@@ -26,14 +26,9 @@ class VectorRetriever:
             embedding_function=self.embedding_function,
         )
 
-    def search(
-        self,
-        question: str,
-    ) -> tuple[
-        list[str],
-        list[float],
-        list[Metadata]
-    ]:
+    def search_with_ids(
+        self, question: str,
+    ) -> tuple[list[str], list[str], list[float], list[Metadata]]:
         results = self.collection.query(
             query_texts=[question],
             n_results=self.settings.retrieval_results,
@@ -47,5 +42,19 @@ class VectorRetriever:
         documents = results["documents"][0]
         distances = results["distances"][0]
         metadatas = results["metadatas"][0]
+        ids = results["ids"][0]
+
+        return ids, documents, distances, metadatas
+
+
+    def search(
+        self,
+        question: str,
+    ) -> tuple[
+        list[str],
+        list[float],
+        list[Metadata]
+    ]:
+        _, documents, distances, metadatas = self.search_with_ids(question)
 
         return documents, distances, metadatas
