@@ -161,7 +161,7 @@ Bezpečnost platí v celém vývoji, nejen v plánované bezpečnostní fázi. V
 
 Audit závislostí, Dependency Review, Gitleaks a Dependabot jsou již nakonfigurované. Jejich nálezy považuj za podněty k šetření; úspěšné Python testy neřeší zranitelnost závislosti. Nevypínej ani neoslabuj kontroly, aby změna vypadala zdravě.
 
-`requirements.txt` připíná přímé závislosti a čtyři výslovné bezpečnostní piny nepřímých/build balíčků. Linux CI používá `requirements-linux-py311.lock.txt` (Ubuntu 24.04, Python 3.11) v čistém virtuálním prostředí. Tento lock není instalační soubor pro Windows. Příkaz `python -B scripts/check_dependency_lock.py`, spuštěný z `rag_api_project/`, kontroluje shodu všech přímých a bezpečnostních pinů s lock souborem.
+`requirements.txt` připíná přímé závislosti a výslovné bezpečnostní piny nepřímých/build balíčků. Linux CI používá `requirements-linux-py311.lock.txt` (Ubuntu 24.04, Python 3.11) v čistém virtuálním prostředí. Tento lock není instalační soubor pro Windows. Příkaz `python -B scripts/check_dependency_lock.py`, spuštěný z `rag_api_project/`, kontroluje shodu všech přímých a bezpečnostních pinů s lock souborem.
 
 Při změně verzí aktualizuj oba manifesty a ověř čistou instalaci, `pip check`, všechny regresní testy a oba audity závislostí. Audity běží nezávisle: jeden vyřeší závislosti z `requirements.txt`, druhý kontroluje přesný Linux lock včetně nepřímých balíčků. Nálezy nadále způsobí selhání CI.
 

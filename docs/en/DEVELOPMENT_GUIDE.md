@@ -230,7 +230,7 @@ configured. Treat their findings as evidence to investigate; passing Python
 tests does not resolve a dependency vulnerability. Do not disable or weaken
 checks to make a change appear healthy.
 
-`requirements.txt` pins direct dependencies and four explicit security pins for
+`requirements.txt` pins direct dependencies and explicit security pins for
 transitive/build packages. Linux CI uses `requirements-linux-py311.lock.txt`
 (Ubuntu 24.04, Python 3.11) in a fresh virtual environment. The lock is not a
 Windows installation file. `python -B scripts/check_dependency_lock.py`, run
