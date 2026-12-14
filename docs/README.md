@@ -29,6 +29,10 @@ Příručky mají samostatný obsah kapitol a závěrečný odkaz nahoru. / Guid
 | Vývoj a revize / Development and review | [Česky](cs/DEVELOPMENT_GUIDE.md#cz) | [English](en/DEVELOPMENT_GUIDE.md#en) |
 | Deník učení / Learning log | [Česky](cs/LEARNING_LOG.md#cz) | [English](en/LEARNING_LOG.md#en) |
 
+## Hybridní retrieval / Hybrid retrieval
+
+[Vysvětlení a ukázky kódu](cs/HYBRID_RETRIEVAL.md) · [Explanation and code examples](en/HYBRID_RETRIEVAL.md)
+
 ## Audit větví / Branch audit
 
 [Český audit a základ pokračování — 2026-12-14](cs/BRANCH_AUDIT_2026_12_14.md) · [English branch audit and continuation baseline](en/BRANCH_AUDIT_2026_12_14.md)

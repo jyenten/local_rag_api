@@ -644,4 +644,14 @@ this learning-log audit.
 - **Next exercise:** explain negative-score threshold failure and fallback metadata preservation, then continue the hybrid interface and DEV/RANDOM evaluation under the roadmap.
 
 
+### 2026-12-14 — HybridRetriever and evaluation CLI
+
+- Completed the implementation part of the existing roadmap anchor: BM25 + Vector using chunk IDs, RRF and `--retriever hybrid`, with separate DEV/RANDOM histories. The shared `search()` interface and HTTP `/ask` are preserved; evaluation infrastructure and gold evidence are not rewritten.
+- Added metadata, conflicting-payload, empty-result, limit and backend-failure regressions; real backend classes compose with fake storage and the evaluation runner.
+- Focused checks: **60 passed in 1.35s**. Full suite: **287 passed, 1 skipped in 12.52s**, offline Windows/Python 3.11. The symlink test was skipped due to permissions. This is not a new GitHub CI result or real-corpus DEV/RANDOM measurement.
+- The owner requested progress in complete functional blocks with concise explanations and code examples saved directly in the project; the [hybrid guide](HYBRID_RETRIEVAL.md) follows that workflow.
+- The AI assistant performed implementation and testing at the owner's request. Understanding and independent mastery are not inferred; existing skill assessments remain unchanged.
+- Next under the unchanged roadmap anchor: reproducible DEV/RANDOM comparison against preserved baselines. Keep TEST held out.
+
+
 [↑ Back to top](#top)

@@ -125,7 +125,11 @@ python -m scripts.evaluate_retrieval --retriever vector --dataset dev
 python -m scripts.evaluate_retrieval --retriever bm25 --dataset dev
 python -m scripts.evaluate_retrieval --retriever vector --dataset random
 python -m scripts.evaluate_retrieval --retriever bm25 --dataset random
+python -m scripts.evaluate_retrieval --retriever hybrid --dataset dev
+python -m scripts.evaluate_retrieval --retriever hybrid --dataset random
 ```
+
+The branch CLI supports `legacy`, `vector`, `bm25`, `hybrid` and `dev`/`random`; TEST is not exposed. See [hybrid explanation and code examples](HYBRID_RETRIEVAL.md) for RRF values, limits and separate histories. Real-corpus hybrid quality remains unmeasured.
 
 The CLI **writes** strategy-specific JSONL histories under `eval/results/`; each file retains up to 10 runs. Provenance includes timestamp, Git commit and dirty state, dataset hash and retrieval configuration. Keep source corpus, indexing and dataset fixed when comparing retrievers.
 

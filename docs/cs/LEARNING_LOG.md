@@ -512,4 +512,14 @@ Uložené reference soukromého zrcadla `codex-private/main` a `codex-private/ag
 - **Další cvičení:** vysvětlit selhání relativního prahu pro záporná skóre a zachování metadat při fallbacku; potom pokračovat hybridním rozhraním a DEV/RANDOM evaluací podle roadmapy.
 
 
+### 2026-12-14 — HybridRetriever a evaluační CLI
+
+- Dokončena implementační část stávající kotvy roadmapy: BM25 + Vector přes ID chunků, RRF a volba `--retriever hybrid` s oddělenou historií DEV/RANDOM. Rozhraní `search()` a HTTP `/ask` zůstávají zachována; původní hodnoticí infrastruktura a gold evidence se nepřepisují.
+- Přidány regrese pro metadata, konfliktní payloady, prázdné výsledky, limity a chyby backendů; skutečné třídy backendů propojeny se syntetickou kolekcí a evaluačním runnerem.
+- Cílené kontroly: **60 passed in 1.35s**. Celá sada: **287 passed, 1 skipped in 12.52s**, offline Windows/Python 3.11. Symlink test přeskočen kvůli oprávnění. Nejde o nový výsledek GitHub CI ani skutečné DEV/RANDOM měření korpusu.
+- Vlastník požaduje postupovat po celých funkčních blocích a ukládat stručné vysvětlení i ukázky kódu přímo do projektu; [průvodce hybridem](HYBRID_RETRIEVAL.md) tento postup naplňuje.
+- Implementaci a testy provedl AI asistent na pokyn vlastníka. Porozumění ani samostatné zvládnutí se z toho nevyvozuje; hodnocení dovedností se nemění.
+- Další krok podle nezměněné kotvy: reprodukovatelné porovnání DEV/RANDOM s původními baseline. TEST ponechat oddělený.
+
+
 [↑ Nahoru](#top)
