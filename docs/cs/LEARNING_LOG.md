@@ -501,4 +501,15 @@ Uložené reference soukromého zrcadla `codex-private/main` a `codex-private/ag
 - Ověření změny zahrnuje relativní cesty/kotvy, zachování starých kotev, volby CLI a nezměněné benchmark hodnoty. Neprováděl se ingest zdrojových PDF, evaluace korpusu ani test Docker runtime.
 - Retrieval kód, architektonická rozhodnutí, priority roadmapy, závislosti, chráněné datasety a původní hodnocení dovedností zůstávají zachovány. Tento záznam nepřiděluje nové hodnocení dovedností.
 
+### 2026-12-14 — Audit větví a integrace ověřené opravy citací
+
+- Živě porovnáno 29 GitHub větví, dále 12 lokálních větví a 13 worktrees. Pro pokračování vybrán základ `c18999a`, obsahující main a 16 dalších commitů.
+- Do pracovního PR #23 převzata existující oprava provenance a záporných skóre z `44d84f9` / PR #21. Před opravou cílené regrese: 7 failed, 8 passed; po opravě: 15 passed.
+- Celá připravená kombinace: **256 passed, 1 skipped in 12.25s** na Windows/Python 3.11, offline a bez instalace balíčků. Skip je nepovolené vytváření symlinků. Jde o lokální výsledek, nikoli tvrzení o CI nového commitu nebo kvalitě skutečného korpusu.
+- Zdrojové worktrees, indexy, chráněné datasety a baseline zůstaly zachované. Bezpečnostní nálezy ChromaDB nejsou vyřešeny ani ignorovány.
+- [Audit a úplný soupis větví](BRANCH_AUDIT_2026_12_14.md) rozlišuje samostatné databázové, FAISS a automatizační experimenty.
+- **Učební evidence:** audit a integraci provedl AI asistent; tento výsledek neprokazuje samostatné zvládnutí vlastníkem. Dosavadní hodnocení dovedností se nemění.
+- **Další cvičení:** vysvětlit selhání relativního prahu pro záporná skóre a zachování metadat při fallbacku; potom pokračovat hybridním rozhraním a DEV/RANDOM evaluací podle roadmapy.
+
+
 [↑ Nahoru](#top)

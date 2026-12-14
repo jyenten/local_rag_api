@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-14",
+  "selected_base": "c18999a0b195963aa0b2941b53b1fce60ed0cfd6",
+  "citation_source": "44d84f9f2751f65e7cfc4035710a1375739a3e09",
+  "coverage": {
+    "public_github_branches": 29,
+    "local_branches": 12,
+    "worktrees": 13
+  },
+  "environment": "Existing Windows Python 3.11 environment; offline; no packages installed",
+  "main_tests": {
+    "passed": 222,
+    "skipped": 1
+  },
+  "selected_base_tests": {
+    "passed": 241,
+    "skipped": 1
+  },
+  "citation_regression_before": {
+    "failed": 7,
+    "passed": 8
+  },
+  "citation_regression_after": {
+    "passed": 15
+  },
+  "combined_tests": {
+    "passed": 256,
+    "skipped": 1,
+    "exit": 0,
+    "reported_seconds": 12.25
+  },
+  "combined_test_stdout": "...........................s............................................ [ 28%]\n........................................................................ [ 56%]\n........................................................................ [ 84%]\n.........................................                                [100%]\n256 passed, 1 skipped in 12.25s\n",
+  "skip_reason": "Symlink creation was not permitted on Windows",
+  "github_ci_of_new_commit_verified": false,
+  "security_findings_resolved": false,
+  "real_corpus_evaluation_rerun": false,
+  "docker_runtime_retested": false,
+  "original_worktrees_preserved": true,
+  "source_sha256": {
+    "rag_api_project/app/retrieval.py": "9c08f2f616d41cccac4b4e7c50494140aab95e7d01c5ae00ee58215288e8b99d",
+    "rag_api_project/tests/test_retrieval_citations.py": "87753d70bf258d882ff2ff82e0cfff9814b651d472d025a6f7b46d9ae1fe43ea"
+  }
+}

@@ -633,4 +633,15 @@ this learning-log audit.
 - Verification for this change covers relative paths/anchors, preserved old anchors, CLI choices and unchanged benchmark values. No source-PDF ingest, corpus evaluation or Docker runtime test was performed.
 - Retrieval code, architecture decisions, roadmap priorities, dependencies, protected datasets and prior skill assessments are unchanged. This maintenance entry assigns no new skill rating.
 
+### 2026-12-14 — Branch audit and verified citation repair integration
+
+- Live inspection covered 29 GitHub branches, plus 12 local branches and 13 worktrees. Selected baseline `c18999a` contains main plus 16 commits.
+- Working PR #23 incorporates the existing provenance/negative-score repair from `44d84f9` / PR #21. Targeted regressions before repair: 7 failed, 8 passed; after repair: 15 passed.
+- Full prepared combination: **256 passed, 1 skipped in 12.25s**, offline Windows/Python 3.11 without installing packages. The skip is unavailable symlink creation. This is a local result, not a claim about the new commit's CI or real-corpus quality.
+- Original worktrees, indexes, protected datasets and baselines were preserved. ChromaDB security findings are neither resolved nor ignored.
+- [Audit and complete branch inventory](BRANCH_AUDIT_2026_12_14.md) distinguish database, FAISS and automation experiments.
+- **Learning evidence:** the AI assistant performed the audit and integration; this does not demonstrate the owner's independent mastery. Existing skill assessments remain unchanged.
+- **Next exercise:** explain negative-score threshold failure and fallback metadata preservation, then continue the hybrid interface and DEV/RANDOM evaluation under the roadmap.
+
+
 [↑ Back to top](#top)

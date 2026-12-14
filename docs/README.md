@@ -29,6 +29,10 @@ Příručky mají samostatný obsah kapitol a závěrečný odkaz nahoru. / Guid
 | Vývoj a revize / Development and review | [Česky](cs/DEVELOPMENT_GUIDE.md#cz) | [English](en/DEVELOPMENT_GUIDE.md#en) |
 | Deník učení / Learning log | [Česky](cs/LEARNING_LOG.md#cz) | [English](en/LEARNING_LOG.md#en) |
 
+## Audit větví / Branch audit
+
+[Český audit a základ pokračování — 2026-12-14](cs/BRANCH_AUDIT_2026_12_14.md) · [English branch audit and continuation baseline](en/BRANCH_AUDIT_2026_12_14.md)
+
 ## Pravidla agentů / Agent rules
 
 Před změnou souborů načti globální pravidla a pro práci na RAG také projektová pravidla. Umístění dokumentů nemění jejich působnost. Pravidla se načítají výslovně přes odkazy z hlavního README. / Before changing files, read the repository rules and, for RAG work, the project rules. Their storage location does not narrow their scope. Load these files explicitly through the root README links.
