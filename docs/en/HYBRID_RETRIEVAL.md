@@ -54,3 +54,8 @@ These commands write `eval/results/dev_hybrid_runs.jsonl` and `eval/results/rand
 - CLI history and latency persistence are also tested for `hybrid` on both datasets using synthetic fixtures.
 
 **Real-corpus DEV/RANDOM measurement was not run in this step.** No improved MRR or latency is claimed. The commands above prepare the next step; no ingest or gold-evidence changes were performed. ChromaDB/orjson security findings and integration approval remain tracked separately in PR #23.
+
+
+## Subsequent real measurement — 2026-12-14
+
+The implementation step above was followed by [completed DEV/RANDOM measurement](HYBRID_EVALUATION_2026_12_14.md): Vector has the best DEV MRR, BM25 the best RANDOM MRR, and Hybrid matches the best Hit@8 on both sets. Details, limitations and the reproduction driver are in the report.

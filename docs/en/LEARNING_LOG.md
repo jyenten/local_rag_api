@@ -654,4 +654,16 @@ this learning-log audit.
 - Next under the unchanged roadmap anchor: reproducible DEV/RANDOM comparison against preserved baselines. Keep TEST held out.
 
 
+### 2026-12-14 — Completed hybrid-retrieval measurement
+
+- Compared BM25, Vector and Hybrid on a fixed ospf snapshot (2,426 chunks, three PDFs), with 20 DEV and 25 RANDOM questions and three warm passes with rotated strategy order. TEST was not used.
+- DEV MRR: BM25 0.7171, Vector 0.8321, Hybrid 0.7875. RANDOM MRR: BM25 0.8133, Vector 0.6050, Hybrid 0.7780. Hybrid Hit@8: 95% DEV and 92% RANDOM.
+- Mean search latency on DEV/RANDOM: BM25 8.82/10.68 ms, Vector 13.22/13.46 ms, Hybrid 24.93/26.44 ms, CPU embeddings. These are not end-to-end RAG latencies.
+- First matching-evidence ranks were identical across repeats. Original index, histories and protected datasets were preserved. The [explanation and reproduction report](HYBRID_EVALUATION_2026_12_14.md) links provenance and raw runs; the driver is scripts/benchmark_retrieval.py.
+- Decision: retain hybrid as a measured offline option; do not automatically change default /ask or tune parameters on RANDOM. Further improvement must follow a concrete DEV failure under the unchanged roadmap anchor.
+- The AI assistant performed measurement and integration at the owner's request. This milestone does not demonstrate independent mastery; existing skill assessments remain unchanged.
+
+Full project suite after adding the driver and its guards: **291 passed, 1 skipped in 13.22s**.
+
+
 [↑ Back to top](#top)

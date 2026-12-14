@@ -522,4 +522,16 @@ Uložené reference soukromého zrcadla `codex-private/main` a `codex-private/ag
 - Další krok podle nezměněné kotvy: reprodukovatelné porovnání DEV/RANDOM s původními baseline. TEST ponechat oddělený.
 
 
+### 2026-12-14 — Dokončené měření hybridního retrievalu
+
+- Na pevné kopii kolekce ospf (2 426 chunků, tři PDF) porovnány BM25, Vector a Hybrid na 20 DEV a 25 RANDOM otázkách, tři zahřátá opakování s rotací strategií. TEST nebyl použit.
+- DEV MRR: BM25 0.7171, Vector 0.8321, Hybrid 0.7875. RANDOM MRR: BM25 0.8133, Vector 0.6050, Hybrid 0.7780. Hybrid Hit@8: 95 % DEV a 92 % RANDOM.
+- Průměr search latence na DEV/RANDOM: BM25 8.82/10.68 ms, Vector 13.22/13.46 ms, Hybrid 24.93/26.44 ms; embeddingy na CPU. Nejde o end-to-end latenci RAG.
+- První pozice shodné evidence byly mezi opakováními stejné. Původní index, historie a chráněné datasety zůstaly zachované. [Report s vysvětlením a reprodukcí](HYBRID_EVALUATION_2026_12_14.md) obsahuje provenance a odkazy na raw běhy; skript je scripts/benchmark_retrieval.py.
+- Rozhodnutí: ponechat hybrid jako měřenou offline variantu; neměnit automaticky výchozí /ask ani ladit parametry podle RANDOM. Další zlepšení podložit konkrétní chybou DEV podle nezměněné kotvy roadmapy.
+- Měření a integraci provedl AI asistent na pokyn vlastníka. Tento milník neprokazuje samostatné zvládnutí; hodnocení dovedností se nemění.
+
+Celá projektová sada po doplnění driveru a jeho guardů: **291 passed, 1 skipped in 13.22s**.
+
+
 [↑ Nahoru](#top)

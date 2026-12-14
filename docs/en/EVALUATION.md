@@ -129,7 +129,7 @@ python -m scripts.evaluate_retrieval --retriever hybrid --dataset dev
 python -m scripts.evaluate_retrieval --retriever hybrid --dataset random
 ```
 
-The branch CLI supports `legacy`, `vector`, `bm25`, `hybrid` and `dev`/`random`; TEST is not exposed. See [hybrid explanation and code examples](HYBRID_RETRIEVAL.md) for RRF values, limits and separate histories. Real-corpus hybrid quality remains unmeasured.
+The branch CLI supports `legacy`, `vector`, `bm25`, `hybrid` and `dev`/`random`; TEST is not exposed. See [hybrid explanation and code examples](HYBRID_RETRIEVAL.md) for RRF values, limits and separate histories. Measured real-corpus results are linked in the subsequent report below.
 
 The CLI **writes** strategy-specific JSONL histories under `eval/results/`; each file retains up to 10 runs. Provenance includes timestamp, Git commit and dirty state, dataset hash and retrieval configuration. Keep source corpus, indexing and dataset fixed when comparing retrievers.
 
@@ -145,6 +145,8 @@ The historical BM25 vs. Vector comparison from 2026-10-20 and its evidence limit
 Read [EVAL_CURATOR_AGENT.md](EVAL_CURATOR_AGENT.md), [project agent rules](PROJECT_AGENTS.md), the [repository-wide AGENTS.md](AGENTS.md), [OPERATIONS.md](OPERATIONS.md) and `.github/workflows/eval-governance.yml` (repository root). Respect human approval boundaries even when a validation script passes.
 
 <a id="en-8-historical-baseline-2026-10-20"></a>
+
+The new [2026-12-14 BM25/Vector/Hybrid comparison](HYBRID_EVALUATION_2026_12_14.md) uses a fixed index and current DEV/RANDOM hashes. Historical values below remain preserved.
 
 ## 8. Historical baseline — 2026-10-20
 

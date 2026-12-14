@@ -54,3 +54,8 @@ Příkazy zapisují `eval/results/dev_hybrid_runs.jsonl` a `eval/results/random_
 - Celý CLI postup ukládání historie a latence je otestován také pro `hybrid` na obou datasetech se syntetickými fixtures.
 
 **Skutečné DEV/RANDOM měření korpusu se v tomto kroku nespouštělo.** Není tedy doloženo, že hybrid zlepšil MRR nebo latenci. Příkazy výše jsou připravené pro další krok; neprovádí se nový ingest ani změna gold evidence. Bezpečnostní nálezy ChromaDB/orjson a schvalování integrace do main zůstávají samostatně zaznamenané v PR #23.
+
+
+## Navazující skutečné měření — 14. 12. 2026
+
+Implementační krok výše byl následován [dokončeným DEV/RANDOM měřením](HYBRID_EVALUATION_2026_12_14.md): Vector má nejlepší DEV MRR, BM25 nejlepší RANDOM MRR a Hybrid dorovnává nejlepší Hit@8 na obou sadách. Podrobnosti, omezení a reprodukční skript jsou v reportu.
