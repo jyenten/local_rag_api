@@ -1,0 +1,238 @@
+{
+  "metadata": {
+    "retrieval_implementation_commit": "eb1974f9696d59537d9654cadcb6de2edc0c668c",
+    "driver_sha256": "1afeb36b708efa09053dff2a136918ba282bc427b79204521b936840c6b386a5",
+    "driver_uncommitted_at_measurement": true,
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.5",
+    "packages": {
+      "chromadb": "1.5.9",
+      "sentence-transformers": "6.1.0",
+      "transformers": "5.19.0",
+      "torch": "2.14.1",
+      "rank-bm25": "0.2.2",
+      "numpy": "2.4.6"
+    },
+    "collection": "ospf",
+    "chunk_count": 2426,
+    "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "embedding_config": {
+      "model_name": "all-MiniLM-L6-v2",
+      "device": "cpu",
+      "normalize_embeddings": false,
+      "kwargs": {}
+    },
+    "embedding_dimension": 384,
+    "embedding_samples": 5,
+    "embedding_max_abs_error": 8.288770914077759e-08,
+    "model_load_s": 0.2454071000101976,
+    "retriever_initialization_s": {
+      "bm25": 0.36133139999583364,
+      "vector": 0.009095399989746511,
+      "hybrid": 0.352558099955786
+    },
+    "retrieval_config": {
+      "collection_name": "ospf",
+      "embedding_model_name": "all-MiniLM-L6-v2",
+      "retrieval_results": 8
+    },
+    "datasets": {
+      "dev": {
+        "questions": 20,
+        "sha256": "c9196a161cd9eb5f0cea52818764bde19198a3c2a626093cf9a8ee6d232305b1"
+      },
+      "random": {
+        "questions": 25,
+        "sha256": "b059150997b8c83b215fd4ff8273ce23b7836df4a6286d59eb97306a23eaf427"
+      }
+    },
+    "repeats": 3,
+    "warmup": "one full DEV and RANDOM pass per strategy",
+    "timing": "search only; CPU embeddings; initialization and warmup excluded"
+  },
+  "summary": [
+    {
+      "strategy": "bm25",
+      "dataset": "dev",
+      "metrics": {
+        "mrr": 0.7171428571428572,
+        "hit_at_1": 0.6,
+        "hit_at_3": 0.8,
+        "hit_at_5": 0.85,
+        "hit_at_8": 0.9
+      },
+      "questions": 20,
+      "quality_stable_across_repeats": true,
+      "latency": {
+        "samples": 60,
+        "mean_ms": 8.819791664912676,
+        "p50_ms": 8.658350008772686,
+        "p95_ms": 12.342999980319291
+      }
+    },
+    {
+      "strategy": "bm25",
+      "dataset": "random",
+      "metrics": {
+        "mrr": 0.8133333333333332,
+        "hit_at_1": 0.72,
+        "hit_at_3": 0.92,
+        "hit_at_5": 0.92,
+        "hit_at_8": 0.92
+      },
+      "questions": 25,
+      "quality_stable_across_repeats": true,
+      "latency": {
+        "samples": 75,
+        "mean_ms": 10.682572005316615,
+        "p50_ms": 10.019200039096177,
+        "p95_ms": 17.356100026518106
+      }
+    },
+    {
+      "strategy": "vector",
+      "dataset": "dev",
+      "metrics": {
+        "mrr": 0.8321428571428571,
+        "hit_at_1": 0.75,
+        "hit_at_3": 0.9,
+        "hit_at_5": 0.9,
+        "hit_at_8": 0.95
+      },
+      "questions": 20,
+      "quality_stable_across_repeats": true,
+      "latency": {
+        "samples": 60,
+        "mean_ms": 13.219783331927223,
+        "p50_ms": 12.979849998373538,
+        "p95_ms": 16.410499985795468
+      }
+    },
+    {
+      "strategy": "vector",
+      "dataset": "random",
+      "metrics": {
+        "mrr": 0.605,
+        "hit_at_1": 0.44,
+        "hit_at_3": 0.72,
+        "hit_at_5": 0.8,
+        "hit_at_8": 0.84
+      },
+      "questions": 25,
+      "quality_stable_across_repeats": true,
+      "latency": {
+        "samples": 75,
+        "mean_ms": 13.458455997363975,
+        "p50_ms": 13.288400019519031,
+        "p95_ms": 16.20740001089871
+      }
+    },
+    {
+      "strategy": "hybrid",
+      "dataset": "dev",
+      "metrics": {
+        "mrr": 0.7875,
+        "hit_at_1": 0.7,
+        "hit_at_3": 0.9,
+        "hit_at_5": 0.95,
+        "hit_at_8": 0.95
+      },
+      "questions": 20,
+      "quality_stable_across_repeats": true,
+      "latency": {
+        "samples": 60,
+        "mean_ms": 24.933411669917405,
+        "p50_ms": 23.154800001066178,
+        "p95_ms": 32.56680001504719
+      }
+    },
+    {
+      "strategy": "hybrid",
+      "dataset": "random",
+      "metrics": {
+        "mrr": 0.778,
+        "hit_at_1": 0.68,
+        "hit_at_3": 0.84,
+        "hit_at_5": 0.92,
+        "hit_at_8": 0.92
+      },
+      "questions": 25,
+      "quality_stable_across_repeats": true,
+      "latency": {
+        "samples": 75,
+        "mean_ms": 26.43935599597171,
+        "p50_ms": 25.931899959687144,
+        "p95_ms": 31.94060001987964
+      }
+    }
+  ],
+  "provenance": {
+    "index_snapshot_sha256": "5a203c9a63fc7929bd52ba6a6cc8af4ee9970249939629815bf35d3eaaac5384",
+    "index_snapshot_bytes": 31079124,
+    "pdfs": [
+      {
+        "file": "Cisco_IP_Addressing_Services_Guide_2026.pdf",
+        "bytes": 4581517,
+        "sha256": "19d827bbdc3b79fb524c88374107697a30edcbcd7f10bc024f7dcd0fe7166122"
+      },
+      {
+        "file": "Cisco_IP_Routing_Configuration_Guide_2026.pdf",
+        "bytes": 7421211,
+        "sha256": "9d997f6a4186e677ceecd9c2e123f95383a4d0284ab35338cc4678e0c0e99d6f"
+      },
+      {
+        "file": "Cisco_OSPF_Configuration_Guide_2026.pdf",
+        "bytes": 3050881,
+        "sha256": "e2fc154d6e6c3d7d52b0aad42a43787b3511c9edf569ab22bff00df2ba53f430"
+      }
+    ],
+    "source_counts": {
+      "Cisco_IP_Addressing_Services_Guide_2026.pdf": 618,
+      "Cisco_IP_Routing_Configuration_Guide_2026.pdf": 1423,
+      "Cisco_OSPF_Configuration_Guide_2026.pdf": 385
+    },
+    "original_index_unchanged_after_measurement": true,
+    "embedding_sample_min_cosine": 0.9999999586695558,
+    "source_export_verified_against_published_commit": "eb1974f9696d59537d9654cadcb6de2edc0c668c",
+    "benchmark_driver_added_after_source_commit": true,
+    "original_ingest_parameters": "not independently recorded; exact index snapshot held fixed",
+    "test_dataset_used": false
+  },
+  "paired_question_counts": [
+    {
+      "dataset": "dev",
+      "baseline": "bm25",
+      "hybrid_better": 5,
+      "hybrid_worse": 1,
+      "equal": 14
+    },
+    {
+      "dataset": "dev",
+      "baseline": "vector",
+      "hybrid_better": 2,
+      "hybrid_worse": 3,
+      "equal": 15
+    },
+    {
+      "dataset": "random",
+      "baseline": "bm25",
+      "hybrid_better": 2,
+      "hybrid_worse": 4,
+      "equal": 19
+    },
+    {
+      "dataset": "random",
+      "baseline": "vector",
+      "hybrid_better": 11,
+      "hybrid_worse": 0,
+      "equal": 14
+    }
+  ],
+  "validation": {
+    "pytest_passed": 291,
+    "pytest_skipped": 1,
+    "reported_seconds": 13.22,
+    "benchmark_cli_guard_tests": 4,
+    "quality_stability_scope": "First matching-evidence rank and reciprocal rank; full chunk-ID ordering was not recorded."
+  }
+}

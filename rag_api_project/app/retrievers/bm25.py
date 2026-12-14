@@ -116,10 +116,14 @@ class BM25Retriever:
 
         self.model = BM25Okapi(corpus)
 
-    def search(
+    def search_with_ids(
         self,
         question: str,
-    ) -> tuple[list[str], list[float], list[Metadata]]:
+    ) -> tuple[
+        list[str],
+        list[str],
+        list[float],
+        list[Metadata]]:
         if not isinstance(question, str):
             raise ValueError("Question must be a string.")
 
@@ -171,5 +175,27 @@ class BM25Retriever:
             dict(self.metadatas[index])
             for index in top_indices
         ]
+
+        top_ids = [
+            self.ids[index]
+            for index in top_indices
+        ]
+
+        return top_ids, top_documents, top_scores, top_metadatas
+
+
+    def search(
+        self,
+        question: str,
+    ) -> tuple[
+        list[str],
+        list[float],
+        list[Metadata],
+    ]:
+        (_,
+         top_documents,
+         top_scores,
+         top_metadatas
+        ) = self.search_with_ids(question)
 
         return top_documents, top_scores, top_metadatas

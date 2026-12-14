@@ -149,9 +149,11 @@ python -m scripts.evaluate_retrieval --retriever vector --dataset dev
 python -m scripts.evaluate_retrieval --retriever bm25 --dataset dev
 python -m scripts.evaluate_retrieval --retriever vector --dataset random
 python -m scripts.evaluate_retrieval --retriever bm25 --dataset random
+python -m scripts.evaluate_retrieval --retriever hybrid --dataset dev
+python -m scripts.evaluate_retrieval --retriever hybrid --dataset random
 ```
 
-Aktuální zveřejněné CLI podporuje retrievery `legacy`, `vector`, `bm25` a datasety `dev`, `random`. Experimentální hybrid ani `test` nejsou publikovanou volbou.
+CLI této větve podporuje retrievery `legacy`, `vector`, `bm25`, `hybrid` a datasety `dev`, `random`. TEST není volbou tohoto CLI. [Vysvětlení hybridu a ukázky kódu](HYBRID_RETRIEVAL.md) popisují RRF skóre, limit a oddělené historie; naměřené výsledky jsou v navazujícím reportu uvedeném níže.
 
 Každý běh: vypíše individuální `FIRST_EVIDENCE_RANK`, `RECIPROCAL_RANK`, agregované MRR, Hit@K, latency mean/P50/P95 a **zapíše** JSONL historii do `eval/results/`. Historie je rozdělená podle retrieveru a datasetu, uchovává maximálně 10 běhů na soubor a obsahuje timestamp, Git commit/dirty, hash datasetu a retrieval config. Při porovnávání musí souhlasit verze PDF, indexu, dataset hash i konfigurace.
 
@@ -161,6 +163,8 @@ Pro reprodukci ulož mimo automatickou historii také SHA-256 každého PDF, ide
 
 
 <a id="cz-8-historický-baseline-phase-34-2026-10-20"></a>
+
+Nové [srovnání BM25/Vector/Hybrid z 14. 12. 2026](HYBRID_EVALUATION_2026_12_14.md) používá pevný index a aktuální hashe DEV/RANDOM. Historické hodnoty níže zůstávají zachované.
 
 ## 8. Historický baseline Phase 3.4 (2026-10-20)
 

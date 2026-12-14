@@ -633,4 +633,37 @@ this learning-log audit.
 - Verification for this change covers relative paths/anchors, preserved old anchors, CLI choices and unchanged benchmark values. No source-PDF ingest, corpus evaluation or Docker runtime test was performed.
 - Retrieval code, architecture decisions, roadmap priorities, dependencies, protected datasets and prior skill assessments are unchanged. This maintenance entry assigns no new skill rating.
 
+### 2026-12-14 — Branch audit and verified citation repair integration
+
+- Live inspection covered 29 GitHub branches, plus 12 local branches and 13 worktrees. Selected baseline `c18999a` contains main plus 16 commits.
+- Working PR #23 incorporates the existing provenance/negative-score repair from `44d84f9` / PR #21. Targeted regressions before repair: 7 failed, 8 passed; after repair: 15 passed.
+- Full prepared combination: **256 passed, 1 skipped in 12.25s**, offline Windows/Python 3.11 without installing packages. The skip is unavailable symlink creation. This is a local result, not a claim about the new commit's CI or real-corpus quality.
+- Original worktrees, indexes, protected datasets and baselines were preserved. ChromaDB security findings are neither resolved nor ignored.
+- [Audit and complete branch inventory](BRANCH_AUDIT_2026_12_14.md) distinguish database, FAISS and automation experiments.
+- **Learning evidence:** the AI assistant performed the audit and integration; this does not demonstrate the owner's independent mastery. Existing skill assessments remain unchanged.
+- **Next exercise:** explain negative-score threshold failure and fallback metadata preservation, then continue the hybrid interface and DEV/RANDOM evaluation under the roadmap.
+
+
+### 2026-12-14 — HybridRetriever and evaluation CLI
+
+- Completed the implementation part of the existing roadmap anchor: BM25 + Vector using chunk IDs, RRF and `--retriever hybrid`, with separate DEV/RANDOM histories. The shared `search()` interface and HTTP `/ask` are preserved; evaluation infrastructure and gold evidence are not rewritten.
+- Added metadata, conflicting-payload, empty-result, limit and backend-failure regressions; real backend classes compose with fake storage and the evaluation runner.
+- Focused checks: **60 passed in 1.35s**. Full suite: **287 passed, 1 skipped in 12.52s**, offline Windows/Python 3.11. The symlink test was skipped due to permissions. This is not a new GitHub CI result or real-corpus DEV/RANDOM measurement.
+- The owner requested progress in complete functional blocks with concise explanations and code examples saved directly in the project; the [hybrid guide](HYBRID_RETRIEVAL.md) follows that workflow.
+- The AI assistant performed implementation and testing at the owner's request. Understanding and independent mastery are not inferred; existing skill assessments remain unchanged.
+- Next under the unchanged roadmap anchor: reproducible DEV/RANDOM comparison against preserved baselines. Keep TEST held out.
+
+
+### 2026-12-14 — Completed hybrid-retrieval measurement
+
+- Compared BM25, Vector and Hybrid on a fixed ospf snapshot (2,426 chunks, three PDFs), with 20 DEV and 25 RANDOM questions and three warm passes with rotated strategy order. TEST was not used.
+- DEV MRR: BM25 0.7171, Vector 0.8321, Hybrid 0.7875. RANDOM MRR: BM25 0.8133, Vector 0.6050, Hybrid 0.7780. Hybrid Hit@8: 95% DEV and 92% RANDOM.
+- Mean search latency on DEV/RANDOM: BM25 8.82/10.68 ms, Vector 13.22/13.46 ms, Hybrid 24.93/26.44 ms, CPU embeddings. These are not end-to-end RAG latencies.
+- First matching-evidence ranks were identical across repeats. Original index, histories and protected datasets were preserved. The [explanation and reproduction report](HYBRID_EVALUATION_2026_12_14.md) links provenance and raw runs; the driver is scripts/benchmark_retrieval.py.
+- Decision: retain hybrid as a measured offline option; do not automatically change default /ask or tune parameters on RANDOM. Further improvement must follow a concrete DEV failure under the unchanged roadmap anchor.
+- The AI assistant performed measurement and integration at the owner's request. This milestone does not demonstrate independent mastery; existing skill assessments remain unchanged.
+
+Full project suite after adding the driver and its guards: **291 passed, 1 skipped in 13.22s**.
+
+
 [↑ Back to top](#top)

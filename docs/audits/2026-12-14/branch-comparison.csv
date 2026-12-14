@@ -1,0 +1,42 @@
+﻿reference,commit,datum,vztah_ke_zvolenemu_zakladu,commity_jen_v_zakladu,commity_jen_v_teto_vetvi,RRF,FAISS_storage,Linux_lock,doporuceni
+refs/heads/agent/bm25-tests,646525de805af7748b4b553b0b94846566dc40a7,2026-10-14T15:45:00+02:00,ancestor,69,0,False,False,False,Historický základ již obsažený ve zvolené větvi
+refs/heads/agent/phase3-model-hardening,8aae380b68565fb21bba6355fb97d8be2c794f8a,2026-10-08T22:06:10+02:00,ancestor,79,0,False,False,False,Historický základ již obsažený ve zvolené větvi
+refs/heads/chore/linux-lock-ci,a258e851ac8919d6b6229a3a11d70fb72d0fbe19,2026-10-17T11:49:56+02:00,ancestor,53,0,False,False,True,Historický základ již obsažený ve zvolené větvi
+refs/heads/document-search-bm25,f9cc7e20c4da37c6a99389864dadcbf2e3f0a6ed,2026-10-20T17:30:29+02:00,ancestor,62,0,False,False,False,Historický základ již obsažený ve zvolené větvi
+refs/heads/experiment/autonomous-dev,73c904600a13745f3674a7df97d9818afd226bb3,2026-11-03T12:57:49+01:00,diverged,24,4,False,False,False,Samostatná automatizační laboratoř; zachovat
+refs/heads/experiment/vector-backend,14159ce1f6f3f78182331862cdf5cc4b2b6f5ba1,2026-10-26T16:06:17+01:00,diverged,53,1,False,True,True,Samostatný storage/FAISS experiment; zachovat
+refs/heads/master,3c0bfdd0e5417b56693e3a743d7a6b40e5a74ce1,2026-08-21T12:14:53+02:00,ancestor,98,0,False,False,False,Historický základ již obsažený ve zvolené větvi
+refs/heads/perf/bm25-tokenize-once,b7e6a1fe8cee5d2c695c3b8bff0795e09a5de020,2026-11-04T07:49:18+01:00,ancestor,23,0,False,False,False,Historický základ již obsažený ve zvolené větvi
+refs/heads/retrieval-eval-refactor,010d8d1856c0a8bdc80fe17dcc0329d1397eeb56,2026-09-16T19:08:51+02:00,ancestor,93,0,False,False,False,Historický základ již obsažený ve zvolené větvi
+refs/heads/retrieval-eval-refactor¨,3c0bfdd0e5417b56693e3a743d7a6b40e5a74ce1,2026-08-21T12:14:53+02:00,ancestor,98,0,False,False,False,Historický základ již obsažený ve zvolené větvi
+refs/heads/review/locked-rag-20261202-142227,c18999a0b195963aa0b2941b53b1fce60ed0cfd6,2026-12-07T11:09:51+01:00,same,0,0,True,False,True,Zvolený základ pro další práci
+refs/heads/review/main-sync-20261201-194704,2e5386a0617ed1c2adb1c79ad0173f28a22433ce,2026-12-01T20:56:22+01:00,ancestor,15,0,True,False,False,Historický základ již obsažený ve zvolené větvi
+github/agent/retrieval-citation-provenance-00000000-0000-4000-8000-000000000075,44d84f9f2751f65e7cfc4035710a1375739a3e09,2026-11-15T22:11:27+01:00,diverged,16,1,False,False,False,"Důležitá samostatná oprava, zkontrolovat a přenést odděleně"
+github/archive/main-initial-20261028,0cb285ceb18e94e72681abc5a32d68f5f5ae50ca,2026-05-12T19:48:52+02:00,diverged,144,1,False,False,False,Archivní nebo oddělená historie; není vhodný hlavní základ
+github/chore/linux-lock-ci,671dcd210753833cf66945651582a66658eacc41,2026-11-08T20:06:06+01:00,ancestor,7,0,False,False,True,Historický základ již obsažený ve zvolené větvi
+github/dependabot/github_actions/actions/dependency-review-action-5.0.1,6bd7733371b606338b7dd96b650118722fd6462f,2026-11-23T08:16:39Z,diverged,16,1,False,False,False,Úzká aktualizace CI; řešit samostatným PR
+github/dependabot/github_actions/actions/setup-python-7.1.0,3d52ed6fdfa6a1c21fc1df466e26862ff6b7dfe9,2026-10-29T12:24:44+01:00,ancestor,27,0,False,False,False,Historický základ již obsažený ve zvolené větvi
+github/docs/bilingual-rag-runbooks-20261028,9504b1eb95f440af980100701567519e96c17035,2026-10-28T17:48:02+01:00,ancestor,44,0,False,False,False,Historický základ již obsažený ve zvolené větvi
+github/docs/centralize-markdown-20261028,37155296c78efa80219a71b7af6a2640b7a4188b,2026-10-28T22:07:18+01:00,ancestor,36,0,False,False,False,Historický základ již obsažený ve zvolené větvi
+github/docs/czech-md-navigation-20261028,2fe754a3eeb1834883b765eb33d043916e987b24,2026-10-28T21:10:30+01:00,ancestor,38,0,False,False,False,Historický základ již obsažený ve zvolené větvi
+github/docs/dev-loop-owner-policy,46ffac2308b0e024e274bbb71c6d59ea839eaf64,2026-11-08T19:43:42+01:00,diverged,24,11,False,False,False,Samostatná automatizační laboratoř; zachovat
+github/docs/local-rag-api-20261029,1e58a16c0d7dc08681c73713f000f7cc8ab36921,2026-10-29T12:17:24+01:00,ancestor,31,0,False,False,False,Historický základ již obsažený ve zvolené větvi
+github/docs/portfolio-checkpoint-20261108,38d160528533bfccf94ee0cac4a2633a2a7e640b,2026-11-08T19:20:20+01:00,ancestor,21,0,False,False,False,Historický základ již obsažený ve zvolené větvi
+github/docs/portfolio-checkpoint-20261109,6dba6532c895a9e983ee32a5b77b7c4f5b592646,2026-11-09T19:10:36+01:00,ancestor,17,0,False,False,False,Historický základ již obsažený ve zvolené větvi
+github/docs/portfolio-clarity-20261029,bed374d7cd5671ff1d524142d953a559fe9462c3,2026-10-29T11:17:35+01:00,ancestor,34,0,False,False,False,Historický základ již obsažený ve zvolené větvi
+github/docs/portfolio-current-state-20261029,397069b2e391a3f7e27d2548fa98a462bc6a471a,2026-10-29T19:51:22+01:00,ancestor,25,0,False,False,False,Historický základ již obsažený ve zvolené větvi
+github/experiment/autonomous-dev,b2f436596df4c9848f44f748bc5020456edb157e,2026-11-13T21:31:52+01:00,diverged,24,14,False,False,False,Samostatná automatizační laboratoř; zachovat
+github/feat/dev-loop-autonomous-prototype,bbfd3641a12c57e90ca21d5c81f8f278d4439c81,2026-11-15T22:03:49+01:00,diverged,24,16,False,False,False,Samostatná automatizační laboratoř; zachovat
+github/feat/dev-loop-git-publication,da25f50c9882c285a3c9d0d4286a3c8e9eaab7bb,2026-11-08T19:39:53+01:00,diverged,24,8,False,False,False,Samostatná automatizační laboratoř; zachovat
+github/feat/dev-loop-n8n-control,979d4a056226ee013b6f03a7955c3ba8936e3c0f,2026-11-09T15:50:19+01:00,diverged,24,12,False,False,False,Samostatná automatizační laboratoř; zachovat
+github/feat/dev-loop-n8n-publication,603f5ea9916c741b3dbd0a40e316adf94a4afa51,2026-11-08T19:40:55+01:00,diverged,24,9,False,False,False,Samostatná automatizační laboratoř; zachovat
+github/feat/dev-loop-n8n-real-jobs,100ad40164b0d72fea6aadcb976517694cfb5d9c,2026-11-08T19:42:00+01:00,diverged,24,10,False,False,False,Samostatná automatizační laboratoř; zachovat
+github/feat/dev-loop-stable-service,cbd04f9ec984eb32e745a285b7fad8cfa9db9d15,2026-11-08T08:15:23+01:00,diverged,24,10,False,False,False,Samostatná automatizační laboratoř; zachovat
+github/main,1dfbaff02eed608b2c95a7c6d96d427b2239d6d0,2026-11-09T20:48:37+01:00,ancestor,16,0,False,False,False,Historický základ již obsažený ve zvolené větvi
+github/master,3c0bfdd0e5417b56693e3a743d7a6b40e5a74ce1,2026-08-21T12:14:53+02:00,ancestor,98,0,False,False,False,Historický základ již obsažený ve zvolené větvi
+github/perf/bm25-tokenize-once,b7e6a1fe8cee5d2c695c3b8bff0795e09a5de020,2026-11-04T07:49:18+01:00,ancestor,23,0,False,False,False,Historický základ již obsažený ve zvolené větvi
+github/retrieval-eval-refactor,010d8d1856c0a8bdc80fe17dcc0329d1397eeb56,2026-09-16T19:08:51+02:00,ancestor,93,0,False,False,False,Historický základ již obsažený ve zvolené větvi
+github/review/main-sync-20261201-194704,c18999a0b195963aa0b2941b53b1fce60ed0cfd6,2026-12-07T11:09:51+01:00,same,0,0,True,False,True,Zvolený základ pro další práci
+github/school/postgresql-rag-eight-tables,38f5fc7a2e920e9c42cb31ea87ac72932214b2b1,2026-11-11T13:59:02+01:00,diverged,16,11,False,False,False,Samostatná školní databázová práce; zachovat
+github/school/postgresql-rag-seven-tables,90524238183e508ab903f68b8e727debc45487f8,2026-11-10T15:03:55+01:00,diverged,16,8,False,False,False,Samostatná školní databázová práce; zachovat
+github/security/local-chroma-exposure,f58f6f2349d967d9e97c1e2263e05b7a74c35267,2026-11-07T20:16:01+01:00,ancestor,23,0,False,False,False,Historický základ již obsažený ve zvolené větvi

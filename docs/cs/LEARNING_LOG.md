@@ -501,4 +501,37 @@ Uložené reference soukromého zrcadla `codex-private/main` a `codex-private/ag
 - Ověření změny zahrnuje relativní cesty/kotvy, zachování starých kotev, volby CLI a nezměněné benchmark hodnoty. Neprováděl se ingest zdrojových PDF, evaluace korpusu ani test Docker runtime.
 - Retrieval kód, architektonická rozhodnutí, priority roadmapy, závislosti, chráněné datasety a původní hodnocení dovedností zůstávají zachovány. Tento záznam nepřiděluje nové hodnocení dovedností.
 
+### 2026-12-14 — Audit větví a integrace ověřené opravy citací
+
+- Živě porovnáno 29 GitHub větví, dále 12 lokálních větví a 13 worktrees. Pro pokračování vybrán základ `c18999a`, obsahující main a 16 dalších commitů.
+- Do pracovního PR #23 převzata existující oprava provenance a záporných skóre z `44d84f9` / PR #21. Před opravou cílené regrese: 7 failed, 8 passed; po opravě: 15 passed.
+- Celá připravená kombinace: **256 passed, 1 skipped in 12.25s** na Windows/Python 3.11, offline a bez instalace balíčků. Skip je nepovolené vytváření symlinků. Jde o lokální výsledek, nikoli tvrzení o CI nového commitu nebo kvalitě skutečného korpusu.
+- Zdrojové worktrees, indexy, chráněné datasety a baseline zůstaly zachované. Bezpečnostní nálezy ChromaDB nejsou vyřešeny ani ignorovány.
+- [Audit a úplný soupis větví](BRANCH_AUDIT_2026_12_14.md) rozlišuje samostatné databázové, FAISS a automatizační experimenty.
+- **Učební evidence:** audit a integraci provedl AI asistent; tento výsledek neprokazuje samostatné zvládnutí vlastníkem. Dosavadní hodnocení dovedností se nemění.
+- **Další cvičení:** vysvětlit selhání relativního prahu pro záporná skóre a zachování metadat při fallbacku; potom pokračovat hybridním rozhraním a DEV/RANDOM evaluací podle roadmapy.
+
+
+### 2026-12-14 — HybridRetriever a evaluační CLI
+
+- Dokončena implementační část stávající kotvy roadmapy: BM25 + Vector přes ID chunků, RRF a volba `--retriever hybrid` s oddělenou historií DEV/RANDOM. Rozhraní `search()` a HTTP `/ask` zůstávají zachována; původní hodnoticí infrastruktura a gold evidence se nepřepisují.
+- Přidány regrese pro metadata, konfliktní payloady, prázdné výsledky, limity a chyby backendů; skutečné třídy backendů propojeny se syntetickou kolekcí a evaluačním runnerem.
+- Cílené kontroly: **60 passed in 1.35s**. Celá sada: **287 passed, 1 skipped in 12.52s**, offline Windows/Python 3.11. Symlink test přeskočen kvůli oprávnění. Nejde o nový výsledek GitHub CI ani skutečné DEV/RANDOM měření korpusu.
+- Vlastník požaduje postupovat po celých funkčních blocích a ukládat stručné vysvětlení i ukázky kódu přímo do projektu; [průvodce hybridem](HYBRID_RETRIEVAL.md) tento postup naplňuje.
+- Implementaci a testy provedl AI asistent na pokyn vlastníka. Porozumění ani samostatné zvládnutí se z toho nevyvozuje; hodnocení dovedností se nemění.
+- Další krok podle nezměněné kotvy: reprodukovatelné porovnání DEV/RANDOM s původními baseline. TEST ponechat oddělený.
+
+
+### 2026-12-14 — Dokončené měření hybridního retrievalu
+
+- Na pevné kopii kolekce ospf (2 426 chunků, tři PDF) porovnány BM25, Vector a Hybrid na 20 DEV a 25 RANDOM otázkách, tři zahřátá opakování s rotací strategií. TEST nebyl použit.
+- DEV MRR: BM25 0.7171, Vector 0.8321, Hybrid 0.7875. RANDOM MRR: BM25 0.8133, Vector 0.6050, Hybrid 0.7780. Hybrid Hit@8: 95 % DEV a 92 % RANDOM.
+- Průměr search latence na DEV/RANDOM: BM25 8.82/10.68 ms, Vector 13.22/13.46 ms, Hybrid 24.93/26.44 ms; embeddingy na CPU. Nejde o end-to-end latenci RAG.
+- První pozice shodné evidence byly mezi opakováními stejné. Původní index, historie a chráněné datasety zůstaly zachované. [Report s vysvětlením a reprodukcí](HYBRID_EVALUATION_2026_12_14.md) obsahuje provenance a odkazy na raw běhy; skript je scripts/benchmark_retrieval.py.
+- Rozhodnutí: ponechat hybrid jako měřenou offline variantu; neměnit automaticky výchozí /ask ani ladit parametry podle RANDOM. Další zlepšení podložit konkrétní chybou DEV podle nezměněné kotvy roadmapy.
+- Měření a integraci provedl AI asistent na pokyn vlastníka. Tento milník neprokazuje samostatné zvládnutí; hodnocení dovedností se nemění.
+
+Celá projektová sada po doplnění driveru a jeho guardů: **291 passed, 1 skipped in 13.22s**.
+
+
 [↑ Nahoru](#top)
