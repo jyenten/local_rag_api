@@ -7,6 +7,7 @@ from app.config import get_settings
 from app.retrieval import Retriever as LegacyRetriever
 from app.retrievers.vector import VectorRetriever
 from app.retrievers.bm25 import BM25Retriever
+from app.retrievers.hybrid import HybridRetriever
 from evaluation.dataset import (
     calculate_dataset_hash,
     load_dataset,
@@ -44,12 +45,19 @@ HISTORY_PATHS = {
     ("bm25", "random"): Path(
         "eval/results/random_bm25_runs.jsonl"
     ),
+    ("hybrid", "dev"): Path(
+        "eval/results/dev_hybrid_runs.jsonl"
+    ),
+    ("hybrid", "random"): Path(
+        "eval/results/random_hybrid_runs.jsonl"
+    ),
 }
 
 RETRIEVERS = {
     "vector": VectorRetriever,
     "bm25": BM25Retriever,
     "legacy": LegacyRetriever,
+    "hybrid": HybridRetriever,
 }
 
 

@@ -20,6 +20,7 @@ def cli(monkeypatch):
         ("app.retrieval", "Retriever"),
         ("app.retrievers.vector", "VectorRetriever"),
         ("app.retrievers.bm25", "BM25Retriever"),
+        ("app.retrievers.hybrid", "HybridRetriever"),
     ):
         module = ModuleType(name)
         setattr(module, attribute, Mock())
@@ -31,7 +32,7 @@ def cli(monkeypatch):
     return cli
 
 
-@pytest.mark.parametrize("strategy", ["legacy", "vector","bm25"])
+@pytest.mark.parametrize("strategy", ["legacy", "vector", "bm25", "hybrid"])
 @pytest.mark.parametrize("dataset", ["dev", "random"])
 def test_cli_evaluates_and_persists_latency(tmp_path, monkeypatch, capsys, strategy, dataset, cli):
     script = Path(cli.__file__)
@@ -42,6 +43,7 @@ def test_cli_evaluates_and_persists_latency(tmp_path, monkeypatch, capsys, strat
         "legacy": "",
         "vector": "_vector",
         "bm25": "_bm25",
+        "hybrid": "_hybrid",
     }
 
     expected_name = f"{dataset}{suffixes[strategy]}_runs.jsonl"
@@ -62,6 +64,7 @@ def test_cli_evaluates_and_persists_latency(tmp_path, monkeypatch, capsys, strat
         "legacy": "LegacyRetriever",
         "vector": "VectorRetriever",
         "bm25": "BM25Retriever",
+        "hybrid": "HybridRetriever",
     }
 
     constructor = getattr(
